@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retina live view (bench rig)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="banner" role="alert">Model eye only. Not a medical device.</div>
+<div class="layout">
+  <main class="stage">
+    <div class="canvas-wrap">
+      <canvas id="view" width="960" height="540" aria-label="Live view with overlays"></canvas>
+      <div id="placeholder" class="placeholder">Choose a source on the right: a camera, a video file, an image file, or the test feed.</div>
+      <div id="chip" class="chip chip-off">No source</div>
+    </div>
+    <div class="hint" id="hint">Focus score is relative to the best value seen this session. Move through focus once so the best value is set.</div>
+  </main>
+
+  <aside class="panel">
+    <section>
+      <h2>Source</h2>
+      <div class="row">
+        <select id="cameraSelect" aria-label="Camera"><option value="">Camera list (press Use camera)</option></select>
+      </div>
+      <div class="row buttons">
+        <button id="btnCamera">Use camera</button>
+        <button id="btnTest">Test feed</button>
+        <button id="btnVideo">Video file</button>
+        <button id="btnImage">Image file</button>
+      </div>
+      <input type="file" id="fileVideo" accept="video/*" hidden>
+      <input type="file" id="fileImage" accept="image/*" hidden>
+      <label class="check"><input type="checkbox" id="optFlip" checked> Flip 180 (indirect images are inverted)</label>
+      <div class="small" id="sourceInfo">No source selected.</div>
+    </section>
+
+    <section>
+      <h2>Quality</h2>
+      <div class="score"><span id="scoreNum">0</span><span class="of">/ 100</span><span id="readyTag" class="tag">Not ready</span></div>
+      <ul id="warnings" class="warnings"></ul>
+    </section>
+
+    <section>
+      <h2>Measures</h2>
+      <div class="metric"><label>Focus <span id="focusNote" class="small"></span></label>
+        <div class="bar"><div id="focusFill" class="fill"></div><div id="focusBest" class="mark"></div></div>
+        <div class="small" id="focusText">-</div></div>
+      <div class="metric"><label>Exposure</label>
+        <div class="bar"><div id="expoFill" class="fill"></div><div class="band"></div></div>
+        <div class="small" id="expoText">-</div></div>
+      <div class="metric"><label>Glare</label>
+        <div class="bar"><div id="glareFill" class="fill"></div></div>
+        <div class="small" id="glareText">-</div></div>
+      <div class="metric"><label>Field</label><div class="small" id="fieldText">-</div></div>
+      <div class="metric"><label>Optic disc (estimate)</label><div class="small" id="discText">-</div></div>
+      <div class="small">Speed: <span id="fpsText">-</span></div>
+    </section>
+
+    <section>
+      <h2>Capture</h2>
+      <div class="row buttons">
+        <button id="btnCapture" class="primary">Capture</button>
+        <button id="btnRecord">Record</button>
+        <button id="btnReset">Reset session best</button>
+      </div>
+      <label class="check"><input type="checkbox" id="optAuto"> Auto-capture (best frame of the last 5 seconds)</label>
+      <div class="small" id="captureInfo">Capture saves the raw frame as PNG plus JSON. Record saves the overlaid view as WebM.</div>
+    </section>
+    <section>
+      <h2>Overlays</h2>
+      <label class="check"><input type="checkbox" id="optGuides" checked> Field circle, crosshair and move arrow</label>
+      <label class="check"><input type="checkbox" id="optDisc" checked> Optic disc estimate</label>
+      <label class="check"><input type="checkbox" id="optVessels"> Vessel overlay (cyan)</label>
+    </section>
+
+  </aside>
+</div>
+<script src="js/imgproc.js"></script>
+<script src="js/analyse.js"></script>
+<script src="js/overlay.js"></script>
+<script src="js/source.js"></script>
+<script src="js/capture.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
