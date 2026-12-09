@@ -1,6 +1,6 @@
 # retina-rig
 
-A 3D-printed bench that holds a phone, a 20D condensing lens and a model eye on one rail, so that photos of a model retina can, in principle, be repeated with one thing changed at a time. Repeatability has not been measured yet. 16 print files, 19 parts, no screws.
+A 3D-printed bench that holds a phone, a 20D condensing lens and a model eye on one rail, so that photos of a model retina can, in principle, be repeated with one thing changed at a time. 16 print files, 19 parts, no screws. It is a build log for one prototype; [Status](#status-9-december-2026) lists what works, what does not yet, and what has not been measured.
 
 [![licence: CC BY-NC 4.0](https://img.shields.io/badge/licence-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
 
@@ -9,6 +9,15 @@ A 3D-printed bench that holds a phone, a 20D condensing lens and a model eye on 
 ![CAD render of the rig, numbered: 1 phone, 2 phone cradle, 3 LED film cap, 4 and 5 rails, 6 carriage base, 7 wedge key, 8 lens post and saddle, 9 lens cap, 10 20D lens, 11 eye post, 12 eye barrel, 14 retina sleeve](images/rig-render.png)
 
 CAD render, not a photo. 1 phone, 2 phone cradle, 3 LED film cap, 4 rail A, 5 rail B, 6 carriage base, 7 wedge key, 8 lens post and saddle, 9 lens cap, 10 20D lens, 11 eye post, 12 eye barrel, 14 retina sleeve. Part 13 (the macro lens) and the pupil stops are hidden inside the barrel. The render leaves out the second carriage base: on the real rig the eye post stands in its own carriage base, the same way the lens post does.
+
+## Status, 9 December 2026
+
+- **Designed and printed:** yes. The prototype was printed and assembled on its rail (steps 1 to 7 of [Assemble](#assemble)) by 2 December 2026.
+- **First model-eye captures:** yes. One photo and one 10 second clip on 2 December 2026, with the 9 mm pupil stop. Both are out of focus and show glare ([First captures](#first-captures-2-december-2026)).
+- **Focus:** the lens distance matches. The 20D rim was sharpest at 4.00 D, which is 250 mm, the design distance. The model eye itself needs adjusting: its retina image was sharpest at about 6.55 D instead of the designed 5.0 D, so the printed target sits too close to the eye's lens. Sliding the retina sleeve outwards should fix this. It has not been done yet.
+- **Glare:** present. The app found clipped highlights on 1.9% of the field in the photo and on 4.6% when the clip started; it warns above 0.4%. Where each reflection comes from has not been traced. Planned fix: tilt the 20D a few degrees, then run the crossed-polariser test ([Glare test](#glare-test-crossed-polarisers)). No results yet.
+- **Repeatability:** not measured. The protocol and its pass thresholds were written down before any data exists: 10 seatings (9 full remove-and-reseat cycles), 3 captures in each with the camera settings locked, and the spread between seatings compared with the spread within a seating ([docs/REPEATABILITY.md](docs/REPEATABILITY.md)). [`analysis/repeatability.py`](analysis/repeatability.py) computes the numbers from the app's JSON files.
+- **Light output:** not measured. Model eye only ([SAFETY.md](SAFETY.md)).
 
 ## Quick start
 
@@ -20,9 +29,7 @@ The scripts assume macOS, Homebrew JDK 17 (`/opt/homebrew/opt/openjdk@17`) and t
 
 Browser live view test: run `npm install playwright-core` and `npx playwright-core install chromium-headless-shell`, then `node liveview/test/run-test.mjs`. It writes `liveview/test/RESULTS.md` and three screenshots.
 
-## Status, 7 December 2026
-
-The prototype is built. On 2 December 2026 it took its first pictures of the model eye: one photo and one 10 second clip, with the phone in the cradle and the 9 mm pupil stop fitted ([Results so far](#results-so-far)). The pictures are out of focus and show several bright reflections. The glare test with crossed polarisers, the smaller pupil stops and any light measurement have no results in this repository yet.
+Repeatability analysis test: `python3 -m unittest discover -s analysis` (Python 3, standard library only).
 
 ## Why it exists
 
@@ -50,13 +57,14 @@ Every distance above comes from thin-lens arithmetic. The first focus readings a
 
 ## What it measures
 
-The rig holds the geometry still. The LiveView app on the phone records, for every capture, a JSON file with the focus setting (dioptres), zoom, ISO, shutter time, camera id and pupil stop, plus the image checks at the moment of the tap:
+The rig holds the geometry still. The LiveView app on the phone records, for every capture, a JSON file with the focus setting (dioptres), zoom, ISO, shutter time, camera id and pupil stop, plus the image checks on the preview frame at the moment of the tap:
 
-- the field circle: centre, radius, and whether it touches the frame edge;
-- focus, as a fraction of the sharpest frame seen in the session;
-- brightness, and the fraction of the field covered by glare.
+- **Field circle:** the bright disc of the 20D in the picture, with its centre, its radius, and whether it touches the frame edge.
+- **Sharpness (focus):** how much the green channel changes from pixel to pixel inside the field (the variance of its Laplacian), divided by the mean green level squared so a brighter picture does not score higher on its own. The app shows it as a fraction of the sharpest frame in the session; the JSON also keeps the raw score.
+- **Glare:** the share of pixels inside the inner 90% of the field whose green value is clipped (245 out of 255 or more). The app warns above 0.4%.
+- **Brightness:** the mean luma inside the same inner 90% of the field, from 0 to 1.
 
-The browser live view shows the same checks and an estimated optic disc position. The checks are tested against a simulated feed with known answers, not against the rig.
+The browser live view shows the same checks and an estimated optic disc position. The checks are tested against a simulated feed with known answers, not against the rig. The repeatability protocol ([docs/REPEATABILITY.md](docs/REPEATABILITY.md)) compares these same JSON fields across reseats.
 
 ## Parts
 
@@ -176,7 +184,17 @@ The phone can feed it over USB in Android's webcam mode. That worked with the Pi
 
 ![Glare test: three captures with the rig untouched. 1, no film. 2, film over the camera and over the LED, both axes the same way. 3, the camera piece turned 90 degrees, then one more capture with exposure re-metered](images/polariser-test.png)
 
-Same focus, zoom and exposure for the first three captures. Comparing parallel with crossed separates the effect of polarisation from the light the film absorbs. Model eye only. No results are in this repository yet.
+Same focus, zoom and exposure for the first three captures. Comparing parallel with crossed separates the effect of polarisation from the light the film absorbs. The idea behind it: a reflection off a lens surface keeps the LED light's polarisation, while light scattered by the matte paper target mostly loses it, so a crossed film on the camera should dim the reflections far more than the retina image. That has not been tried on this rig. Model eye only. No results are in this repository yet.
+
+### Repeatability test
+
+[docs/REPEATABILITY.md](docs/REPEATABILITY.md) is the protocol: 10 seatings of the rig, 3 captures in each, and pass thresholds fixed before any data. After the run, copy the JSON files into one folder per seating (`seat-01` to `seat-10`) and run:
+
+```
+python3 analysis/repeatability.py repeat-run
+```
+
+It prints, for sharpness, brightness, glare and the field circle, the spread between seatings and within a seating, then a PASS or FAIL per threshold. It gives no verdict if the camera settings changed between captures or the run is too short. No run has been done yet.
 
 ## Results so far
 
@@ -184,7 +202,11 @@ All from one prototype, one Pixel 6 Pro, one 20D clone and one model eye.
 
 **LED current.** 1.66 V across a 99.2 ohm resistor on fresh cells (16.7 mA), and 1.62 V (16.3 mA) a day later. That sits at the top of the calculated 4 to 16 mA band and under the LED's listed 20 mA typical and 30 mA maximum. The light itself has not been measured.
 
-**Focus, 2 December 2026** (LiveView app, main camera, 9 mm stop, phone 250 mm from the 20D; from [`liveview-app/README.md`](liveview-app/README.md) and the capture's JSON file):
+### First captures, 2 December 2026
+
+The first two captures through the rig, kept as a record of where the build stands. Both are out of focus and show glare. The two JSON files the app saved are in [`data/first-captures-2026-12-02/`](data/first-captures-2026-12-02), with the clip's frame size, frame count and length as read by `ffprobe`. The clip itself is not in the repository.
+
+**Focus** (LiveView app, main camera, 9 mm stop, phone 250 mm from the 20D; from [`liveview-app/README.md`](liveview-app/README.md) and the photo's JSON file):
 
 | What | Sharpest at | Distance from the phone (calculated, 1 / dioptres) | Design |
 |---|---|---|---|
@@ -193,15 +215,19 @@ All from one prototype, one Pixel 6 Pro, one 20D clone and one model eye.
 
 The rim reading agrees with the 250 mm lens distance. The retina image sat about 47 mm closer to the phone than designed. By thin-lens arithmetic that means light leaves the model eye diverging: the target sits closer to the macro lens than its focal length. By the same arithmetic the divergence at the pupil is large (about 25 D), so this is not a small error. The macro lens focal length was never measured, so the size of the error in millimetres cannot be stated. Sliding the retina sleeve outwards should bring the image back towards 5 D. That has not been recorded yet. The phone labels its own focus scale "approximate", so treat the millimetres as approximate too.
 
-**First picture, 2 December 2026.**
+**First picture** (out of focus, with glare):
 
 ![First picture through the rig: the 20D lens rim, the model eye's printed synthetic fundus showing a branching vessel pattern on the right half, and several bright reflections in orange, white and blue, with a coloured arc at the bottom](images/first-capture-2026-12-02.jpg)
 
-The model eye's printed synthetic fundus seen through the 20D at 5x zoom, focus 6.55 D, ISO 44, 1/158 s. Downscaled from 4032 x 3024 to 1200 x 900, otherwise unedited. The app's checks at the moment of capture: focus 37% of the session's sharpest frame, field off centre and touching the frame edge, glare on 1.9% of the field. A 10.4 second clip saved 89 seconds later (1440 x 1080, 289 frames, about 28 fps) scored focus 65% of the session best and glare 4.6%. Where each reflection comes from has not been worked out. The pupil stop tag in the JSON files was left empty; the 9 mm stop is recorded in the app's README.
+The model eye's printed synthetic fundus seen through the 20D at 5x zoom, focus 6.55 D, ISO 44, 1/158 s. Downscaled from 4032 x 3024 to 1200 x 900, otherwise unedited. The app's checks at the moment of capture: focus 37% of the session's sharpest frame, field off centre and touching the frame edge, glare on 1.9% of the field. A 10.4 second clip started 89 seconds later (1440 x 1080, 289 frames, about 28 fps); the checks at the moment recording started gave focus 65% of the session best and glare 4.6%. Where each reflection comes from has not been worked out. The pupil stop tag in the JSON files was left empty; the 9 mm stop is recorded in the app's README.
 
-**Software, on a simulated feed** (not the rig). The browser live view found the field centre to within 0.36% of the field radius on all 360 frames, put the optic disc within 15% of the radius on 60 of 60 low-blur frames, ranked focus against true sharpness with a Spearman correlation of 0.921, and warned of glare on 48 of 48 glare frames and 0 of 308 others ([`liveview/test/RESULTS.md`](liveview/test/RESULTS.md)). The Android app's port passes the same four checks at both of its analysis sizes ([`liveview-app/test/RESULTS.md`](liveview-app/test/RESULTS.md)). Both tests were re-run on 7 December 2026 and gave the same accuracy numbers; only the timings changed.
+### Software, on a simulated feed (not the rig)
 
-**Not measured yet:** the LED's light output, glare with crossed polarisers, the 7, 5 and 3 mm pupil stops, whether the same shot repeats after the rig is taken apart, any comparison with a real fundus camera, and any AI model run on the rig's photos.
+The browser live view found the field centre to within 0.36% of the field radius on all 360 frames, put the optic disc within 15% of the radius on 60 of 60 low-blur frames, ranked focus against true sharpness with a Spearman correlation of 0.921, and warned of glare on 48 of 48 glare frames and 0 of 308 others ([`liveview/test/RESULTS.md`](liveview/test/RESULTS.md)). The Android app's port passes the same four checks at both of its analysis sizes ([`liveview-app/test/RESULTS.md`](liveview-app/test/RESULTS.md)). Both tests were re-run on 9 December 2026 and gave the same accuracy numbers; only the timings changed.
+
+### Not measured yet
+
+The LED's light output, glare with crossed polarisers, the 7, 5 and 3 mm pupil stops, whether the same shot repeats after the rig is taken apart (protocol in [docs/REPEATABILITY.md](docs/REPEATABILITY.md)), any comparison with a real fundus camera, and any AI model run on the rig's photos.
 
 ## Limits
 
