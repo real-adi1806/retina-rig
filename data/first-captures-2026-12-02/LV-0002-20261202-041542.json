@@ -1,0 +1,45 @@
+{
+  "note": "Model eye bench test. Not a medical device.",
+  "app": "LiveView 1.1796184757",
+  "device": "Google Pixel 6 Pro",
+  "shot": 2,
+  "file": "LV-0002-20261202-041542.mp4",
+  "saved": "2026-12-02T04:15:42Z",
+  "stop_mm": null,
+  "camera": {
+    "focus_dioptres_set": 6.55,
+    "focus_distance_calibration": "approximate",
+    "zoom_ratio": 5,
+    "exposure_mode": "auto",
+    "ev_steps": 0,
+    "ae_locked": false
+  },
+  "metrics": {
+    "quality": 60,
+    "ready": false,
+    "analysis_size": "320x240",
+    "field": {
+      "found": true,
+      "centre_x_fraction": 0.5584,
+      "centre_y_fraction": 0.4323,
+      "radius_fraction_of_width": 0.286,
+      "offset_from_centre_radii": 0.271,
+      "clipped": false,
+      "circular": true
+    },
+    "focus": {
+      "score": 9.97,
+      "session_best": 15.24,
+      "fraction_of_best": 0.654,
+      "sweep_seen": true
+    },
+    "brightness_mean": 0.3727,
+    "brightness_median": 0.3451,
+    "glare_fraction": 0.04608,
+    "warnings": [
+      "Field is off centre.",
+      "Glare: bright reflections cover 4.6% of the field. Tilt the rig slightly.",
+      "Out of focus. Adjust until the focus bar reaches the best mark."
+    ]
+  }
+}

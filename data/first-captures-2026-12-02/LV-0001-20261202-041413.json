@@ -1,0 +1,52 @@
+{
+  "note": "Model eye bench test. Not a medical device.",
+  "app": "LiveView 1.1796184757",
+  "device": "Google Pixel 6 Pro",
+  "shot": 1,
+  "file": "LV-0001-20261202-041413.jpg",
+  "saved": "2026-12-02T04:14:13Z",
+  "stop_mm": null,
+  "camera": {
+    "focus_dioptres_set": 6.55,
+    "focus_distance_calibration": "approximate",
+    "zoom_ratio": 5,
+    "exposure_mode": "auto",
+    "ev_steps": 0,
+    "ae_locked": false,
+    "focus_dioptres_reported": 6.556,
+    "iso": 44,
+    "exposure_time_s": 0.006333978,
+    "image_width": 4032,
+    "image_height": 3024,
+    "physical_camera_id": "2"
+  },
+  "metrics": {
+    "quality": 49,
+    "ready": false,
+    "analysis_size": "320x240",
+    "field": {
+      "found": true,
+      "centre_x_fraction": 0.5606,
+      "centre_y_fraction": 0.4197,
+      "radius_fraction_of_width": 0.3198,
+      "offset_from_centre_radii": 0.267,
+      "clipped": true,
+      "circular": true
+    },
+    "focus": {
+      "score": 5.6,
+      "session_best": 15.24,
+      "fraction_of_best": 0.368,
+      "sweep_seen": true
+    },
+    "brightness_mean": 0.3603,
+    "brightness_median": 0.3529,
+    "glare_fraction": 0.01891,
+    "warnings": [
+      "The field touches the edge of the frame. Move the camera back or re-centre.",
+      "Field is off centre.",
+      "Glare: bright reflections cover 1.9% of the field. Tilt the rig slightly.",
+      "Out of focus. Adjust until the focus bar reaches the best mark."
+    ]
+  }
+}

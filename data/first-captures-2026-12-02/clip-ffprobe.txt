@@ -1,0 +1,6 @@
+$ ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,nb_read_frames,avg_frame_rate,duration -of default=nw=1 LV-0002-20261202-041542.mp4
+width=1440
+height=1080
+avg_frame_rate=8670000/312571
+duration=10.419033
+nb_read_frames=289
