@@ -2,7 +2,7 @@
 
 A 3D-printed bench that holds a phone, a 20D condensing lens and a model eye on one rail, so that photos of a model retina can, in principle, be repeated with one thing changed at a time. 16 print files, 19 parts, no screws. It is a build log for one prototype; [Status](#status-9-december-2026) lists what works, what does not yet, and what has not been measured.
 
-[![licence: CC BY-NC 4.0](https://img.shields.io/badge/licence-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
+[![tests](https://github.com/real-adi1806/retina-rig/actions/workflows/tests.yml/badge.svg)](https://github.com/real-adi1806/retina-rig/actions/workflows/tests.yml) [![licence: CC BY-NC 4.0](https://img.shields.io/badge/licence-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
 
 > **Model eye only.** Nobody's eye goes behind this rig, yours included. Its light output has never been measured, and the 20D lens focuses the LED's light into the pupil. Read [SAFETY.md](SAFETY.md) before you build it. Not a medical device.
 
